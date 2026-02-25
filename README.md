@@ -1,14 +1,13 @@
 # 🧩 Autoselector (PROS V5)
 
-A simple LVGL autonomous selector you can drop into a PROS project as a **prebuilt** library. Made by Rian Chadha | 4610P. Please DM me on Discord (rianchad) if you have any questions / you spot an error!
-
+An autonomous selector for PROS that you install as a **prebuilt** library (no library .cpp files).
 
 ---
 
-## ✅ 1) Install
+## ✅ 1) Install (copy 2 things)
 
-1. Download the release zip titled `autoselector-v1.0.0.zip`
-2. Open it (you will see an `autoselector/` folder)
+1. Download the release zip (example: `autoselector-v1.0.0.zip`)
+2. Extract it (you will see an `autoselector/` folder)
 3. Copy into your PROS project (merge folders):
 
 - `autoselector/firmware/autoselector.a` → `firmware/autoselector.a`
@@ -18,7 +17,9 @@ A simple LVGL autonomous selector you can drop into a PROS project as a **prebui
 
 ## 🧰 2) Configure (copy/paste file)
 
-Create a new file in your `src/` folder titled `autoselector_config.cpp`
+Create a new file in YOUR robot project:
+
+- `src/autoselector_config.cpp`
 
 Paste this in, then edit the names/colors + your auton functions:
 
@@ -27,14 +28,13 @@ Paste this in, then edit the names/colors + your auton functions:
 #include "autoselector/autoselector.hpp"
 
 // 1) EDIT THESE
-//Long names:
 static const char* const AUTON_FULL[] = {
   "Right 7 BALL",
   "Right Solo AWP",
   "Left Wing Push",
   "Skills",
 };
-//Abbreviations (will show on the buttons):
+
 static const char* const AUTON_SHORT[] = {
   "R 7",
   "R AWP",
@@ -42,7 +42,7 @@ static const char* const AUTON_SHORT[] = {
   "SKILLS",
 };
 
-// Colors (optional): f you don’t want any colors, delete this array and set cfg.colors_hex = nullptr.
+// Colors are 0xRRGGBB (optional). If you don’t want any colors, delete this array and set cfg.colors_hex = nullptr.
 static const std::uint32_t AUTON_COLORS[] = {
   0x2B6CB0,
   0x0B5ED7,
@@ -52,19 +52,19 @@ static const std::uint32_t AUTON_COLORS[] = {
 
 static constexpr std::size_t AUTON_COUNT = sizeof(AUTON_FULL) / sizeof(AUTON_FULL[0]);
 
-// 2) Call this from your initialize() function
+// 2) Call this from initialize()
 void start_autoselector() {
   autoselector::Config cfg;
   cfg.count = AUTON_COUNT;
   cfg.names_full = AUTON_FULL;
-  cfg.names_short = AUTON_SHORT;     // set to nullptr if you want full names on buttons (not recommended)
-  cfg.colors_hex = nullptr;     // set to AUTON_COLORS if you want custom colors (not recommended)
+  cfg.names_short = AUTON_SHORT;     // set to nullptr if you want full names on buttons
+  cfg.colors_hex = AUTON_COLORS;     // set to nullptr if you want default colors
   cfg.initial_index = 0;
   cfg.show_lock_toggle = true;
   autoselector::start(cfg);
 }
 
-// 3) Call this from autonomous() (each case must match with the names)
+// 3) Call this from autonomous()
 void run_selected_auton() {
   switch (autoselector::selected_index()) {
     case 0: /* right_safe(); */ break;
@@ -92,3 +92,6 @@ In your `src/main.cpp`:
 - Keep the auton name arrays `static` (they must live forever).
 - Make sure `cfg.count` matches the number of names.
 - Colors must be `0xRRGGBB`.
+- Check your file locations - autoselector.a should be in the firmware folder, and autoselector.hpp should be in the autoselector folder in the include folder.
+
+Please DM rianchad on Discord for more help!
