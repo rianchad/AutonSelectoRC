@@ -6,7 +6,7 @@ An autonomous selector for PROS that you install as a **prebuilt** library (no l
 
 ## ✅ 1) Install (copy 2 things)
 
-1. Download the release zip (example: `autoselector-v1.0.0.zip`)
+1. Download the latest release zip (example: `autoselector-v1.0.1.zip`)
 2. Extract it (you will see an `autoselector/` folder)
 3. Copy into your PROS project (merge folders):
 
